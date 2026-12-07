@@ -68,10 +68,7 @@
   <a href="https://github.com/apache/iceberg" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iceberg" height="40" style="margin-right:10px;" />
   </a>
-  <a href="https://github.com/apache/iceberg-rust" target="_blank">
-    <img src="https://img.shields.io/badge/Apache%20Iceberg%20Rust-00BFFF?style=for-the-badge&logo=rust&logoColor=white" alt="Apache Iceberg Rust" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/paimon-rust" target="_blank">
+  <a href="https://github.com/apache/paimon" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20Paimon%20Rust-FFD700?style=for-the-badge&logo=rust&logoColor=black" alt="Apache Paimon Rust" height="40" style="margin-right:10px;" />
   </a>
   <a href="https://github.com/spring-projects/spring-kafka" target="_blank">
