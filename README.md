@@ -83,6 +83,7 @@
 
 | Project | Summary | Type | Link | Date |
 |---------|---------|------|------|------|
+| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed Parquet statistics truncation for position delete files, preserving exact file_path bounds to ensure correct single-file delete matching. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3590) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed partial-update row handling after a removing DELETE to prevent stale values from being inherited by subsequent INSERT/UPDATE_AFTER records. | Bug Fix (Core) | [PR](https://github.com/apache/paimon/pull/11711) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed nested_update retraction to remove only one matching row, preserving duplicate entries in keyless nested arrays. | Bug Fix (Core) | [PR](https://github.com/apache/paimon/pull/11714) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Optimized Lookup changelog processing with zero-copy slicing, reducing first compaction time by ~34%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1480) | 26.11 |
