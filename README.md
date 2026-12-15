@@ -83,6 +83,7 @@
 
 | Project | Summary | Type | Link | Date |
 |---------|---------|------|------|------|
+| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Kept bitmap unions decoded across rows, reducing aggregation time by up to ~99.9%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1568) | 26.12 |
 | ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed equality delete handling under all-void partition specs to match Java semantics, rejecting deletes with missing partition specs. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3449) | 26.12 |
 | ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed Parquet statistics truncation for position delete files, preserving exact file_path bounds to ensure correct single-file delete matching. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3590) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed partial-update row handling after a removing DELETE to prevent stale values from being inherited by subsequent INSERT/UPDATE_AFTER records. | Bug Fix (Core) | [PR](https://github.com/apache/paimon/pull/11711) | 26.12 |
