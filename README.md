@@ -83,6 +83,8 @@
 
 | Project | Summary | Type | Link | Date |
 |---------|---------|------|------|------|
+| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed nested equality-delete field writing to preserve parent struct nulls and match Java semantics. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3835) | 26.12 |
+| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Cached recent deletion vectors in Lookup File Cache, reducing compaction time by up to \~51%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1594) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Kept bitmap unions decoded across rows, reducing aggregation time by up to ~99.9%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1568) | 26.12 |
 | ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed equality delete handling under all-void partition specs to match Java semantics, rejecting deletes with missing partition specs. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3449) | 26.12 |
 | ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed Parquet statistics truncation for position delete files, preserving exact file_path bounds to ensure correct single-file delete matching. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3590) | 26.12 |
