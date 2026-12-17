@@ -44,13 +44,14 @@
 - Experienced in designing and building **Data Lakehouse architectures**, operating large-scale **Amazon Redshift-based Data Warehouses**, and developing production-grade ETL orchestration with **Apache Airflow**.
 - Hands-on experience in metadata management, data governance, workflow automation, platform reliability, and large-scale data platform operations.
 - Designed and implemented **OWL ontology-based Virtual Knowledge Graph (VKG)** architectures for semantic data integration and knowledge-driven analytics.
+- Successfully migrated a large-scale Amazon Redshift Data Warehouse to a Databricks Lakehouse platform, with extensive experience operating it in production.
 
 **👥 Leadership & Management**
 - Experience leading data platform projects from architecture design to production operation, while coordinating stakeholders and driving technical decision-making.
 - Actively involved in mentoring, knowledge sharing, technical leadership, and improving engineering productivity through automation and operational excellence.
 
 **🌐 I love contributing to open source**
-- Active contributor to data engineering projects such as **Apache Iceberg** and **Apache Kafka**, including issue triage, bug investigation, PR reviews, and documentation improvements.
+- Active contributor to data engineering projects such as **Apache Iceberg** and **Apache Paimon**, including issue triage, bug investigation, PR reviews, and documentation improvements.
 - **Open Source Mentoring (2025.05~)** — Engaged in fostering a healthy and sustainable open source culture in Korea.
 
 **🎯 My Goals**
