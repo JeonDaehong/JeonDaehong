@@ -72,9 +72,6 @@
   <a href="https://github.com/apache/paimon" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black" alt="Apache Paimon" height="40" style="margin-right:10px;" />
   </a>
-  <a href="https://github.com/spring-projects/spring-kafka" target="_blank">
-    <img src="https://img.shields.io/badge/Spring%20Kafka-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring Kafka" height="40" style="margin-right:10px;" />
-  </a>
   <a href="https://github.com/apache/incubator-xtable" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20XTable-9370DB?style=for-the-badge&logo=apache&logoColor=white" alt="Apache XTable" height="40" style="margin-right:10px;" />
   </a>
