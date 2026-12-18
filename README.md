@@ -84,6 +84,7 @@
 
 | Project | Summary | Type | Link | Date |
 |---------|---------|------|------|------|
+| ![](https://img.shields.io/badge/XTable-8B4513?style=for-the-badge&logo=apache&logoColor=white) | Fixed Paimon data file format detection to correctly register ORC and Avro files in Iceberg tables. | Bug Fix (Core) | [PR](https://github.com/apache/incubator-xtable/pull/1071) | 26.12 |
 | ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed nested equality-delete field writing to preserve parent struct nulls and match Java semantics. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3835) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Cached recent deletion vectors in Lookup File Cache, reducing compaction time by up to \~51%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1594) | 26.12 |
 | ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Kept bitmap unions decoded across rows, reducing aggregation time by up to ~99.9%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1568) | 26.12 |
