@@ -43,7 +43,7 @@
 - Skilled in processing **tens to hundreds of terabytes** of data, developing Spark-based distributed ETL pipelines, optimizing Hadoop legacy systems, and designing highly available, failover-ready, and concurrency-controlled data infrastructures.
 - Experienced in designing and building **Data Lakehouse architectures**, operating large-scale **Amazon Redshift-based Data Warehouses**, and developing production-grade ETL orchestration with **Apache Airflow**.
 - Hands-on experience in metadata management, data governance, workflow automation, platform reliability, and large-scale data platform operations.
-- Designed and implemented **OWL ontology-based Virtual Knowledge Graph (VKG)** architectures for semantic data integration and knowledge-driven analytics.
+- Built an analysis-focused ontology and semantic layer, raising LLM analytics accuracy from 17% to 98%.
 - Successfully migrated a large-scale Amazon Redshift Data Warehouse to a Databricks Lakehouse platform, with extensive experience operating it in production.
 
 **👥 Leadership & Management**
@@ -51,8 +51,8 @@
 - Actively involved in mentoring, knowledge sharing, technical leadership, and improving engineering productivity through automation and operational excellence.
 
 **🌐 I love contributing to open source**
-- Active contributor to data engineering projects such as **Apache Iceberg** and **Apache Paimon**, including issue triage, bug investigation, PR reviews, and documentation improvements.
-- **Open Source Mentoring (2025.05~)** — Engaged in fostering a healthy and sustainable open source culture in Korea.
+- Active contributor to **Apache Iceberg** and **Apache Paimon**, in both the Java and Rust implementations (iceberg-rust, paimon-rust), and to **Apache XTable**, through bug fixes, performance work, PR reviews, and documentation.
+- Organizer & mentor of a large open source contribution program (2025.05~) — supported 700+ contributors and helped 500+ upstream PRs get merged.
 
 **🎯 My Goals**
 - To grow as a **technology leader** who continuously adopts and disseminates emerging technologies while building strong engineering cultures.
@@ -63,14 +63,22 @@
 
 ## 🛠️ Open Source Contributions
 
-### ⭐️ Contribution Library
+**49 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+
+### Contribution Library
 
 <p align="left">
   <a href="https://github.com/apache/iceberg" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iceberg" height="40" style="margin-right:10px;" />
   </a>
+  <a href="https://github.com/apache/iceberg-rust" target="_blank">
+    <img src="https://img.shields.io/badge/Iceberg--Rust-00BFFF?style=for-the-badge&logo=rust&logoColor=white" alt="Apache Iceberg Rust" height="40" style="margin-right:10px;" />
+  </a>
   <a href="https://github.com/apache/paimon" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black" alt="Apache Paimon" height="40" style="margin-right:10px;" />
+  </a>
+  <a href="https://github.com/apache/paimon-rust" target="_blank">
+    <img src="https://img.shields.io/badge/Paimon--Rust-FFD700?style=for-the-badge&logo=rust&logoColor=black" alt="Apache Paimon Rust" height="40" style="margin-right:10px;" />
   </a>
   <a href="https://github.com/apache/incubator-xtable" target="_blank">
     <img src="https://img.shields.io/badge/Apache%20XTable-9370DB?style=for-the-badge&logo=apache&logoColor=white" alt="Apache XTable" height="40" style="margin-right:10px;" />
@@ -80,54 +88,132 @@
   </a>
 </p>
 
-### ⭐️⭐️ Contribution & Activity List
+### ⭐ Highlights
 
-| Project | Summary | Type | Link | Date |
-|---------|---------|------|------|------|
-| ![](https://img.shields.io/badge/XTable-9370DB?style=for-the-badge&logo=apache&logoColor=white) | Fixed NullPointerException in Paimon stats extraction for columns without min/max bounds. | Bug Fix (Core) | [PR](https://github.com/apache/incubator-xtable/pull/1069) | 26.12 |
-| ![](https://img.shields.io/badge/XTable-9370DB?style=for-the-badge&logo=apache&logoColor=white) | Fixed Paimon data file format detection to correctly register ORC and Avro files in Iceberg tables. | Bug Fix (Core) | [PR](https://github.com/apache/incubator-xtable/pull/1071) | 26.12 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed nested equality-delete field writing to preserve parent struct nulls and match Java semantics. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3835) | 26.12 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Cached recent deletion vectors in Lookup File Cache, reducing compaction time by up to \~51%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1594) | 26.12 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Kept bitmap unions decoded across rows, reducing aggregation time by up to ~99.9%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1568) | 26.12 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed equality delete handling under all-void partition specs to match Java semantics, rejecting deletes with missing partition specs. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3449) | 26.12 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed Parquet statistics truncation for position delete files, preserving exact file_path bounds to ensure correct single-file delete matching. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3590) | 26.12 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed partial-update row handling after a removing DELETE to prevent stale values from being inherited by subsequent INSERT/UPDATE_AFTER records. | Bug Fix (Core) | [PR](https://github.com/apache/paimon/pull/11711) | 26.12 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed nested_update retraction to remove only one matching row, preserving duplicate entries in keyless nested arrays. | Bug Fix (Core) | [PR](https://github.com/apache/paimon/pull/11714) | 26.12 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Optimized Lookup changelog processing with zero-copy slicing, reducing first compaction time by ~34%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1480) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Reused input batch rows during aggregation, improving read performance by ~20%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1440) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed Lookup memory accounting to prevent wide-table compaction failures. | Bug Fix (Core) | [PR](https://github.com/apache/paimon-rust/pull/1483) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Batched Lookup changelog records, reducing first compaction time by ~47.5%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1474) | 26.11 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed equality delete loading for nested struct fields, including predicate binding and NULL handling. | Bug Fix (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3453) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Reused decoded blocks in sorted Lookup File reads, reducing compaction time by ~71.5%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1456) | 26.11 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Added lazy resolution of unknown delete-file sizes to avoid unnecessary metadata I/O. | Feature (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3433) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Optimized column-level key statistics, improving write performance by ~11–13%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1419) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Used picked rows for partial updates, reducing read time by ~52%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1420) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Bypassed unnecessary sort-merge operations in partial-update reads, reducing read time by ~54%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1377) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Eliminated one-row batch creation in writes, improving performance by ~3.4x. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1395) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed NULL handling in negated predicates to match Java semantics. | Bug Fix, Core | [PR](https://github.com/apache/paimon-rust/pull/1145) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Bypassed unnecessary sort-merge operations in aggregation reads, reducing read time by ~52%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1370) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Reused winning cells by reference, reducing allocations by ~19.6% and read time by ~13%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1338) | 26.11 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed positional delete loading failures that caused retries and hanging concurrent loads. | Bug Fix, Core | [PR](https://github.com/apache/iceberg-rust/pull/3435) | 26.11 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Optimized single-run reads, reducing execution time by ~62%. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1164) | 26.11 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Optimized positional delete selection with range-based traversal, improving read performance by up to 48%. | Performance Improvement (Core) | [PR](https://github.com/apache/iceberg-rust/pull/3454) | 26.10 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Fixed FLOAT/DOUBLE comparison inconsistencies with Java. | Bug Fix, Core | [PR](https://github.com/apache/paimon-rust/pull/1190) | 26.10 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Cached typed columns to optimize sort-merge performance. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1193) | 26.10 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Reused buffers and merge rows to reduce allocations. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1162) | 26.10 |
-| ![](https://img.shields.io/badge/Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black) | Optimized deletion-vector range generation using Roaring Bitmap runs. | Performance Improvement (Core) | [PR](https://github.com/apache/paimon-rust/pull/1148) | 26.10 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Aligned FLOAT/DOUBLE partition formatting with iceberg-java. | Bug Fix, Core | [PR](https://github.com/apache/iceberg-rust/pull/3358) | 26.10 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Optimized vectorized position-delete checks using range-based traversal. | Performance Improvement (Core) | [PR](https://github.com/apache/iceberg/pull/18027) | 26.09 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Backported position-delete optimizations to Spark 3.5, 4.0, and 4.1. | Improvement (Core) | [PR](https://github.com/apache/iceberg/pull/18207) | 26.09 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Fixed Markdown formatting in Row-level Deletes documentation. | Docs | [PR](https://github.com/apache/iceberg/pull/13851) | 25.09 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Fixed missing superclass validation in OAuth2 token validation. | Bug Fix | [PR](https://github.com/apache/gravitino/pull/8376) | 25.09 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Fixed incorrect field assignments in metadata service tests. | Bug Fix, Test | [PR](https://github.com/apache/gravitino/pull/8296) | 25.08 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Documented Flink table maintenance operations. | Docs | [PR](https://github.com/apache/iceberg/pull/13853) | 25.08 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Fixed group updates that skipped non-role changes. | Bug Fix, Test | [PR](https://github.com/apache/gravitino/pull/8255) | 25.08 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Fixed NULL handling in `EntityCombinedFileset`. | Bug Fix, Test | [PR](https://github.com/apache/gravitino/pull/8238) | 25.08 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Fixed null-safe handling of the `managed` property. | Bug Fix, Test | [PR](https://github.com/apache/gravitino/pull/8144) | 25.08 |
-| ![](https://img.shields.io/badge/Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white) | Added request validation for partition operations. | Improvement | [PR](https://github.com/apache/gravitino/pull/8098) | 25.08 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Migrated Flink catalog tests from JUnit 4 to JUnit 5. | Improvement (Core) | [PR](https://github.com/apache/iceberg/pull/13021#issuecomment-2903837698) | 25.05 |
-| ![](https://img.shields.io/badge/Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white) | Backported JUnit 5 migration to Iceberg 1.19 and 1.20. | Improvement (Core) | [PR](https://github.com/apache/iceberg/pull/13165) | 25.05 |
-| ![](https://img.shields.io/badge/Spring%20Kafka-6DB33F?style=for-the-badge&logo=spring&logoColor=white) | Updated Kafka retry topic tests and documentation. | Improvement, Docs | [PR](https://github.com/spring-projects/spring-kafka/pull/3543) | 24.10 |
+| Contribution | Impact |
+|---|---|
+| Paimon (Rust): kept rbm32/rbm64 bitmap unions decoded between rows in the aggregation merge engine ([#1568](https://github.com/apache/paimon-rust/pull/1568)) | ~99.9% faster aggregation |
+| Paimon (Rust): kept lone keys of the aggregation/partial-update write buffer without building one-row batches ([#1395](https://github.com/apache/paimon-rust/pull/1395)) | ~3.4x faster writes |
+| Paimon (Rust): reused the decoded data block across sorted Lookup File lookups ([#1456](https://github.com/apache/paimon-rust/pull/1456)) | ~71.5% faster compaction |
+| Iceberg (Java): added `PositionDeleteIndex.forEachInRange` and used it in vectorized Spark delete checks ([#18027](https://github.com/apache/iceberg/pull/18027)) | Delete-check CPU down 2.6–9.3x; narrow-projection scans 13–19% faster |
+| Paimon (Java): started a new partial-update row after a removing DELETE, so stale values are no longer inherited ([#11711](https://github.com/apache/paimon/pull/11711)) | Data correctness |
+
+### By project
+
+| Project | PRs | Focus |
+|---|---|---|
+| Paimon (Rust) | 21 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Java) | 4 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon |
+| Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
+| Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
+| XTable | 2 | Paimon source conversion |
+| Gravitino | 6 | Null-safety and request validation fixes |
+| Spring Kafka | 1 | Retry topic configuration |
+
+<details>
+<summary><b>Apache Paimon (Rust) · 21 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Appended listagg inputs in place instead of copying the accumulator; with 1,000 distinct inputs per key, ~4 s → 22 ms ([#1768](https://github.com/apache/paimon-rust/pull/1768)) | Perf | 2026.12 |
+| Looked up merge_map keys by hash instead of comparing every entry; 100 inputs × 10 new keys per key, ~9.4 s → 34 ms ([#1769](https://github.com/apache/paimon-rust/pull/1769)) | Perf | 2026.12 |
+| Cached recent deletion vectors in the Lookup File Cache, reducing compaction time by up to ~51% ([#1594](https://github.com/apache/paimon-rust/pull/1594)) | Perf | 2026.12 |
+| Kept bitmap unions decoded across rows, reducing aggregation time by up to ~99.9% ([#1568](https://github.com/apache/paimon-rust/pull/1568)) | Perf | 2026.12 |
+| Sliced Lookup changelog rows instead of copying them, reducing first compaction time by ~34% ([#1480](https://github.com/apache/paimon-rust/pull/1480)) | Perf | 2026.11 |
+| Gathered merged aggregation rows from their inputs instead of one-row batches, reducing read time by ~19% ([#1440](https://github.com/apache/paimon-rust/pull/1440)) | Perf | 2026.11 |
+| Fixed Lookup memory accounting to prevent wide-table compaction failures ([#1483](https://github.com/apache/paimon-rust/pull/1483)) | Fix | 2026.11 |
+| Batched Lookup changelog records, reducing first compaction time by ~47.5% ([#1474](https://github.com/apache/paimon-rust/pull/1474)) | Perf | 2026.11 |
+| Reused decoded blocks in sorted Lookup File reads, reducing compaction time by ~71.5% ([#1456](https://github.com/apache/paimon-rust/pull/1456)) | Perf | 2026.11 |
+| Found key stats bounds per column instead of per row, improving write performance by ~11–13% ([#1419](https://github.com/apache/paimon-rust/pull/1419)) | Perf | 2026.11 |
+| Gathered merged partial-update rows from their inputs, reducing read time by ~52% ([#1420](https://github.com/apache/paimon-rust/pull/1420)) | Perf | 2026.11 |
+| Read single-run sections of partial-update tables without sort merge, reducing read time by ~54% ([#1377](https://github.com/apache/paimon-rust/pull/1377)) | Perf | 2026.11 |
+| Fixed NULL handling in negated predicates to match Java semantics ([#1145](https://github.com/apache/paimon-rust/pull/1145)) | Fix | 2026.11 |
+| Kept lone write-buffer keys without one-row batches, improving write performance by ~3.4x ([#1395](https://github.com/apache/paimon-rust/pull/1395)) | Perf | 2026.11 |
+| Read single-run sections of aggregation tables without sort merge, reducing read time by ~52% ([#1370](https://github.com/apache/paimon-rust/pull/1370)) | Perf | 2026.11 |
+| Kept winning cells by reference, reducing allocations by ~19.6% and read time by ~13% ([#1338](https://github.com/apache/paimon-rust/pull/1338)) | Perf | 2026.11 |
+| Read single-run primary-key sections without sort merge, reducing execution time by ~62% ([#1164](https://github.com/apache/paimon-rust/pull/1164)) | Perf | 2026.11 |
+| Fixed FLOAT/DOUBLE partition value comparison to match Java ([#1190](https://github.com/apache/paimon-rust/pull/1190)) | Fix | 2026.10 |
+| Downcast sequence and kind columns once per merge batch ([#1193](https://github.com/apache/paimon-rust/pull/1193)) | Perf | 2026.10 |
+| Reused the key buffer and row list across sort-merge keys to reduce allocations ([#1162](https://github.com/apache/paimon-rust/pull/1162)) | Perf | 2026.10 |
+| Built deletion-vector row ranges from Roaring Bitmap runs ([#1148](https://github.com/apache/paimon-rust/pull/1148)) | Perf | 2026.10 |
+
+</details>
+
+<details>
+<summary><b>Apache Paimon (Java) · 4 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Fixed wrong values from incremental queries between tags on aggregation and partial-update tables by also merging overlapping unchanged files ([#11851](https://github.com/apache/paimon/pull/11851)) | Fix | 2026.12 |
+| Made PyPaimon's aggregation merge engine retract UPDATE_BEFORE and DELETE rows like Java instead of raising NotImplementedError, and supported ignore-retract ([#12116](https://github.com/apache/paimon/pull/12116)) | Fix | 2026.12 |
+| Started a new partial-update row after a removing DELETE, so stale values are not inherited by later INSERT/UPDATE_AFTER records ([#11711](https://github.com/apache/paimon/pull/11711)) | Fix | 2026.12 |
+| Retracted only one matching row in keyless nested_update, preserving duplicate entries ([#11714](https://github.com/apache/paimon/pull/11714)) | Fix | 2026.12 |
+
+</details>
+
+<details>
+<summary><b>Apache Iceberg (Rust) · 9 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Fixed commits failing after the source column of a void partition field is dropped, matching Java's compatibility check ([#3919](https://github.com/apache/iceberg-rust/pull/3919)) | Fix | 2026.12 |
+| Wrote nested equality-delete fields under their parent struct, preserving parent nulls like Java ([#3835](https://github.com/apache/iceberg-rust/pull/3835)) | Fix | 2026.12 |
+| Applied equality deletes from an all-void partition spec globally, matching Java ([#3449](https://github.com/apache/iceberg-rust/pull/3449)) | Fix | 2026.12 |
+| Kept full file_path statistics in position delete files so single-file delete matching stays correct ([#3590](https://github.com/apache/iceberg-rust/pull/3590)) | Fix | 2026.12 |
+| Fixed equality delete loading for fields nested in structs, including predicate binding and NULL handling ([#3453](https://github.com/apache/iceberg-rust/pull/3453)) | Fix | 2026.11 |
+| Resolved unknown delete-file sizes lazily to avoid unnecessary metadata I/O ([#3433](https://github.com/apache/iceberg-rust/pull/3433)) | Feature | 2026.11 |
+| Released a positional delete file whose load fails, fixing retries and hanging concurrent loads ([#3435](https://github.com/apache/iceberg-rust/pull/3435)) | Fix | 2026.11 |
+| Built the delete row selection from deleted ranges, improving read performance by up to 48% ([#3454](https://github.com/apache/iceberg-rust/pull/3454)) | Perf | 2026.10 |
+| Formatted FLOAT/DOUBLE partition values like iceberg-java ([#3358](https://github.com/apache/iceberg-rust/pull/3358)) | Fix | 2026.10 |
+
+</details>
+
+<details>
+<summary><b>Apache Iceberg (Java) · 6 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Backported range-based vectorized delete checks to Spark 3.5, 4.0 and 4.1 ([#18207](https://github.com/apache/iceberg/pull/18207)) | Perf | 2026.09 |
+| Added `PositionDeleteIndex.forEachInRange` for vectorized delete checks; delete-check CPU down 2.6–9.3x, narrow scans 13–19% faster ([#18027](https://github.com/apache/iceberg/pull/18027)) | Perf | 2026.09 |
+| Fixed Markdown formatting in the row-level deletes spec ([#13851](https://github.com/apache/iceberg/pull/13851)) | Docs | 2025.09 |
+| Documented Flink table maintenance operations ([#13853](https://github.com/apache/iceberg/pull/13853)) | Docs | 2025.08 |
+| Removed the MiniClusterWithClientResource dependency from Flink 1.19 and 1.20 tests ([#13165](https://github.com/apache/iceberg/pull/13165)) | Test | 2025.05 |
+| Removed the MiniClusterWithClientResource dependency from Flink tests (JUnit 5 migration) ([#13021](https://github.com/apache/iceberg/pull/13021#issuecomment-2903837698)) | Test | 2025.05 |
+
+</details>
+
+<details>
+<summary><b>Apache XTable · 2 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Fixed a NullPointerException in Paimon stats extraction for columns without min/max bounds ([#1069](https://github.com/apache/incubator-xtable/pull/1069)) | Fix | 2026.12 |
+| Reported the file format of Paimon data files so ORC and Avro files register correctly in Iceberg tables ([#1071](https://github.com/apache/incubator-xtable/pull/1071)) | Fix | 2026.12 |
+
+</details>
+
+<details>
+<summary><b>Apache Gravitino · 6 PRs</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Added the missing super.validate() call in OAuth2 token response validation ([#8376](https://github.com/apache/gravitino/pull/8376)) | Fix | 2025.09 |
+| Fixed incorrect name/comment assignments in TestModelMetaService ([#8296](https://github.com/apache/gravitino/pull/8296)) | Test | 2025.08 |
+| Fixed group updates that skipped non-role changes ([#8255](https://github.com/apache/gravitino/pull/8255)) | Fix | 2025.08 |
+| Fixed an NPE in `EntityCombinedFileset` by initializing hidden properties ([#8238](https://github.com/apache/gravitino/pull/8238)) | Fix | 2025.08 |
+| Made handling of the `managed` property null-safe ([#8144](https://github.com/apache/gravitino/pull/8144)) | Fix | 2025.08 |
+| Added request validation for partition operations ([#8098](https://github.com/apache/gravitino/pull/8098)) | Fix | 2025.08 |
+
+</details>
+
+<details>
+<summary><b>Spring Kafka · 1 PR</b></summary>
+
+| Summary | Type | Date |
+|---|---|---|
+| Renamed the default retry topic KafkaTemplate bean to defaultRetryTopicKafkaTemplate, with tests and docs ([#3543](https://github.com/spring-projects/spring-kafka/pull/3543)) | Fix | 2024.10 |
+
+</details>
 
 <br>
 
