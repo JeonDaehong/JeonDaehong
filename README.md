@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**49 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**51 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -102,7 +102,7 @@
 
 | Project | PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 21 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Rust) | 23 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
 | Paimon (Java) | 4 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon |
 | Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
@@ -111,10 +111,12 @@
 | Spring Kafka | 1 | Retry topic configuration |
 
 <details>
-<summary><b>Apache Paimon (Rust) · 21 PRs</b></summary>
+<summary><b>Apache Paimon (Rust) · 23 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Restarted the aggregation on the first row after a removing DELETE, so a key deleted and inserted again no longer keeps its old sum ([#1801](https://github.com/apache/paimon-rust/pull/1801)) | Fix | 2026.12 |
+| Read only the deleted positions inside each Data Evolution file instead of walking the whole deletion vector per file; building the vectors for 10M rows, 1M deletes, 100 files took ~740 ms → 16–19 ms ([#1798](https://github.com/apache/paimon-rust/pull/1798)) | Perf | 2026.12 |
 | Appended listagg inputs in place instead of copying the accumulator; with 1,000 distinct inputs per key, ~4 s → 22 ms ([#1768](https://github.com/apache/paimon-rust/pull/1768)) | Perf | 2026.12 |
 | Looked up merge_map keys by hash instead of comparing every entry; 100 inputs × 10 new keys per key, ~9.4 s → 34 ms ([#1769](https://github.com/apache/paimon-rust/pull/1769)) | Perf | 2026.12 |
 | Cached recent deletion vectors in the Lookup File Cache, reducing compaction time by up to ~51% ([#1594](https://github.com/apache/paimon-rust/pull/1594)) | Perf | 2026.12 |
