@@ -165,7 +165,7 @@
 | Fixed equality delete loading for fields nested in structs, including predicate binding and NULL handling ([#3453](https://github.com/apache/iceberg-rust/pull/3453)) | Fix | 2026.11 |
 | Resolved unknown delete-file sizes lazily to avoid unnecessary metadata I/O ([#3433](https://github.com/apache/iceberg-rust/pull/3433)) | Feature | 2026.11 |
 | Released a positional delete file whose load fails, fixing retries and hanging concurrent loads ([#3435](https://github.com/apache/iceberg-rust/pull/3435)) | Fix | 2026.11 |
-| Built the delete row selection from deleted ranges, improving read performance by up to 48% ([#3454](https://github.com/apache/iceberg-rust/pull/3454)) | Perf | 2026.10 |
+| Built the delete row selection from deleted ranges, reducing read time by up to 48% ([#3454](https://github.com/apache/iceberg-rust/pull/3454)) | Perf | 2026.10 |
 | Formatted FLOAT/DOUBLE partition values like iceberg-java ([#3358](https://github.com/apache/iceberg-rust/pull/3358)) | Fix | 2026.10 |
 
 </details>
