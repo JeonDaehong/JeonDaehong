@@ -213,7 +213,7 @@
 
 | Summary | Type | Date |
 |---|---|---|
-| Renamed the default retry topic KafkaTemplate bean to defaultRetryTopicKafkaTemplate, with tests and docs ([#3543](https://github.com/spring-projects/spring-kafka/pull/3543)) | Fix | 2024.10 |
+| Corrected the default retry topic KafkaTemplate bean name in the `@RetryableTopic` docs and tests ([#3543](https://github.com/spring-projects/spring-kafka/pull/3543)) | Docs | 2024.10 |
 
 </details>
 
