@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**51 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**53 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -102,7 +102,7 @@
 
 | Project | PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 23 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Rust) | 25 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
 | Paimon (Java) | 4 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon |
 | Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
@@ -111,10 +111,12 @@
 | Spring Kafka | 1 | Retry topic configuration |
 
 <details>
-<summary><b>Apache Paimon (Rust) · 23 PRs</b></summary>
+<summary><b>Apache Paimon (Rust) · 25 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Read the deletion vectors of a split with one range read per index file instead of one per data file; 50 vectors at a simulated 20 ms round trip, ~1.2 s → 41 ms ([#1841](https://github.com/apache/paimon-rust/pull/1841)) | Perf | 2026.12 |
+| Kept the theta_sketch union decoded between rows instead of parsing and serializing it for every input; with 1,000 one-entry sketches per key, ~10.4 s → 56 ms ([#1840](https://github.com/apache/paimon-rust/pull/1840)) | Perf | 2026.12 |
 | Restarted the aggregation on the first row after a removing DELETE, so a key deleted and inserted again no longer keeps its old sum ([#1801](https://github.com/apache/paimon-rust/pull/1801)) | Fix | 2026.12 |
 | Read only the deleted positions inside each Data Evolution file instead of walking the whole deletion vector per file; building the vectors for 10M rows, 1M deletes, 100 files took ~740 ms → 16–19 ms ([#1798](https://github.com/apache/paimon-rust/pull/1798)) | Perf | 2026.12 |
 | Appended listagg inputs in place instead of copying the accumulator; with 1,000 distinct inputs per key, ~4 s → 22 ms ([#1768](https://github.com/apache/paimon-rust/pull/1768)) | Perf | 2026.12 |
