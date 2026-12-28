@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**53 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**55 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -103,7 +103,7 @@
 | Project | PRs | Focus |
 |---|---|---|
 | Paimon (Rust) | 25 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
-| Paimon (Java) | 4 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon |
+| Paimon (Java) | 6 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
 | Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
 | XTable | 2 | Paimon source conversion |
@@ -144,10 +144,12 @@
 </details>
 
 <details>
-<summary><b>Apache Paimon (Java) · 4 PRs</b></summary>
+<summary><b>Apache Paimon (Java) · 6 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Skipped opening data files whose rows are all deleted by deletion vectors; with a third of the files fully deleted, a full read took ~1.24 s → ~0.82 s ([#12189](https://github.com/apache/paimon/pull/12189)) | Perf | 2026.12 |
+| Skipped fully deleted files in merge reads and deletion-vector compaction as well ([#12190](https://github.com/apache/paimon/pull/12190)) | Perf | 2026.12 |
 | Fixed wrong values from incremental queries between tags on aggregation and partial-update tables by also merging overlapping unchanged files ([#11851](https://github.com/apache/paimon/pull/11851)) | Fix | 2026.12 |
 | Made PyPaimon's aggregation merge engine retract UPDATE_BEFORE and DELETE rows like Java instead of raising NotImplementedError, and supported ignore-retract ([#12116](https://github.com/apache/paimon/pull/12116)) | Fix | 2026.12 |
 | Started a new partial-update row after a removing DELETE, so stale values are not inherited by later INSERT/UPDATE_AFTER records ([#11711](https://github.com/apache/paimon/pull/11711)) | Fix | 2026.12 |
