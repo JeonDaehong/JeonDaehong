@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**55 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**59 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -102,8 +102,8 @@
 
 | Project | PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 25 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
-| Paimon (Java) | 6 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
+| Paimon (Rust) | 27 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Java) | 8 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
 | Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
 | XTable | 2 | Paimon source conversion |
@@ -111,10 +111,12 @@
 | Spring Kafka | 1 | Retry topic configuration |
 
 <details>
-<summary><b>Apache Paimon (Rust) · 25 PRs</b></summary>
+<summary><b>Apache Paimon (Rust) · 27 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Kept the decoded index, data block and IPC batch of recently used Lookup Files instead of decoding them on every file switch; 1M keys, 8 rounds of 10% updates and deletion-vector compaction at trigger 5, ~34 s → ~8 s ([#1907](https://github.com/apache/paimon-rust/pull/1907)) | Perf | 2026.12 |
+| Started a new partial-update row after a removing DELETE, so columns a later insert leaves null no longer keep the deleted values ([#1937](https://github.com/apache/paimon-rust/pull/1937)) | Fix | 2026.12 |
 | Read the deletion vectors of a split with one range read per index file instead of one per data file; 50 vectors at a simulated 20 ms round trip, ~1.2 s → 41 ms ([#1841](https://github.com/apache/paimon-rust/pull/1841)) | Perf | 2026.12 |
 | Kept the theta_sketch union decoded between rows instead of parsing and serializing it for every input; with 1,000 one-entry sketches per key, ~10.4 s → 56 ms ([#1840](https://github.com/apache/paimon-rust/pull/1840)) | Perf | 2026.12 |
 | Restarted the aggregation on the first row after a removing DELETE, so a key deleted and inserted again no longer keeps its old sum ([#1801](https://github.com/apache/paimon-rust/pull/1801)) | Fix | 2026.12 |
@@ -144,10 +146,12 @@
 </details>
 
 <details>
-<summary><b>Apache Paimon (Java) · 6 PRs</b></summary>
+<summary><b>Apache Paimon (Java) · 8 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Read the 64-bit deletion vectors written by Java in PyPaimon's Python execution, and checked the CRC like Java ([#12311](https://github.com/apache/paimon/pull/12311)) | Feature | 2026.12 |
+| Recorded Parquet min/max and null counts only when every row group has them, so filters no longer lose rows in files registered by import_files or migrate_table ([#12353](https://github.com/apache/paimon/pull/12353)) | Fix | 2026.12 |
 | Skipped opening data files whose rows are all deleted by deletion vectors; with a third of the files fully deleted, a full read took ~1.24 s → ~0.82 s ([#12189](https://github.com/apache/paimon/pull/12189)) | Perf | 2026.12 |
 | Skipped fully deleted files in merge reads and deletion-vector compaction as well ([#12190](https://github.com/apache/paimon/pull/12190)) | Perf | 2026.12 |
 | Fixed wrong values from incremental queries between tags on aggregation and partial-update tables by also merging overlapping unchanged files ([#11851](https://github.com/apache/paimon/pull/11851)) | Fix | 2026.12 |
