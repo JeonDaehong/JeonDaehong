@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**59 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**61 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -102,7 +102,7 @@
 
 | Project | PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 27 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Rust) | 29 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
 | Paimon (Java) | 8 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
 | Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
@@ -111,10 +111,12 @@
 | Spring Kafka | 1 | Retry topic configuration |
 
 <details>
-<summary><b>Apache Paimon (Rust) · 27 PRs</b></summary>
+<summary><b>Apache Paimon (Rust) · 29 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Decoded each lookup key once and file key ranges up front instead of on every comparison; 1M keys, 8 rounds of 10% updates on a deletion-vector table at trigger 5, writes with compaction ~7.7 s → ~6.8 s ([#1952](https://github.com/apache/paimon-rust/pull/1952)) | Perf | 2026.12 |
+| Made DECIMAL sum and product fail on overflow like Java when fail-on-overflow is set, instead of silently returning NULL ([#1954](https://github.com/apache/paimon-rust/pull/1954)) | Fix | 2026.12 |
 | Kept the decoded index, data block and IPC batch of recently used Lookup Files instead of decoding them on every file switch; 1M keys, 8 rounds of 10% updates and deletion-vector compaction at trigger 5, ~34 s → ~8 s ([#1907](https://github.com/apache/paimon-rust/pull/1907)) | Perf | 2026.12 |
 | Started a new partial-update row after a removing DELETE, so columns a later insert leaves null no longer keep the deleted values ([#1937](https://github.com/apache/paimon-rust/pull/1937)) | Fix | 2026.12 |
 | Read the deletion vectors of a split with one range read per index file instead of one per data file; 50 vectors at a simulated 20 ms round trip, ~1.2 s → 41 ms ([#1841](https://github.com/apache/paimon-rust/pull/1841)) | Perf | 2026.12 |
