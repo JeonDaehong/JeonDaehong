@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**61 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**62 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -104,7 +104,7 @@
 |---|---|---|
 | Paimon (Rust) | 29 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
 | Paimon (Java) | 8 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
-| Iceberg (Rust) | 9 | Equality/position delete files, partition spec parity with Java |
+| Iceberg (Rust) | 10 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
 | XTable | 2 | Paimon source conversion |
 | Gravitino | 6 | Null-safety and request validation fixes |
@@ -164,10 +164,11 @@
 </details>
 
 <details>
-<summary><b>Apache Iceberg (Rust) · 9 PRs</b></summary>
+<summary><b>Apache Iceberg (Rust) · 10 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Formatted dates and timestamps outside chrono's range like Java instead of panicking in day partition values and JSON, and read those JSON values back ([#3916](https://github.com/apache/iceberg-rust/pull/3916)) | Fix | 2026.12 |
 | Fixed commits failing after the source column of a void partition field is dropped, matching Java's compatibility check ([#3919](https://github.com/apache/iceberg-rust/pull/3919)) | Fix | 2026.12 |
 | Wrote nested equality-delete fields under their parent struct, preserving parent nulls like Java ([#3835](https://github.com/apache/iceberg-rust/pull/3835)) | Fix | 2026.12 |
 | Applied equality deletes from an all-void partition spec globally, matching Java ([#3449](https://github.com/apache/iceberg-rust/pull/3449)) | Fix | 2026.12 |
