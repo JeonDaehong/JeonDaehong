@@ -63,7 +63,7 @@
 
 ## 🛠️ Open Source Contributions
 
-**62 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**68 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
 
 ### Contribution Library
 
@@ -102,19 +102,21 @@
 
 | Project | PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 29 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
-| Paimon (Java) | 8 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
+| Paimon (Rust) | 31 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
+| Paimon (Java) | 10 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
 | Iceberg (Rust) | 10 | Equality/position delete files, partition spec parity with Java |
 | Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
-| XTable | 2 | Paimon source conversion |
+| XTable | 4 | Paimon source conversion, Delta target properties |
 | Gravitino | 6 | Null-safety and request validation fixes |
 | Spring Kafka | 1 | Retry topic configuration |
 
 <details>
-<summary><b>Apache Paimon (Rust) · 29 PRs</b></summary>
+<summary><b>Apache Paimon (Rust) · 31 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Read the BSI file indexes that Java writes with a non-zero min instead of skipping them, so files are pruned again ([#1989](https://github.com/apache/paimon-rust/pull/1989)) | Fix | 2026.12 |
+| Read only the dictionary blocks that can hold the prefix in Bitmap global index prefix lookups; 1M keys with 100 matches, 44.6 ms → 0.07 ms ([#1991](https://github.com/apache/paimon-rust/pull/1991)) | Perf | 2026.12 |
 | Decoded each lookup key once and file key ranges up front instead of on every comparison; 1M keys, 8 rounds of 10% updates on a deletion-vector table at trigger 5, writes with compaction ~7.7 s → ~6.8 s ([#1952](https://github.com/apache/paimon-rust/pull/1952)) | Perf | 2026.12 |
 | Made DECIMAL sum and product fail on overflow like Java when fail-on-overflow is set, instead of silently returning NULL ([#1954](https://github.com/apache/paimon-rust/pull/1954)) | Fix | 2026.12 |
 | Kept the decoded index, data block and IPC batch of recently used Lookup Files instead of decoding them on every file switch; 1M keys, 8 rounds of 10% updates and deletion-vector compaction at trigger 5, ~34 s → ~8 s ([#1907](https://github.com/apache/paimon-rust/pull/1907)) | Perf | 2026.12 |
@@ -148,10 +150,12 @@
 </details>
 
 <details>
-<summary><b>Apache Paimon (Java) · 8 PRs</b></summary>
+<summary><b>Apache Paimon (Java) · 10 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Fixed incremental diffs returning unchanged rows as changes on primary key tables with pk-clustering-override ([#12369](https://github.com/apache/paimon/pull/12369)) | Fix | 2026.12 |
+| Fixed Flink lookup joins that failed or could miss rows on primary key tables with pk-clustering-override ([#12371](https://github.com/apache/paimon/pull/12371)) | Fix | 2026.12 |
 | Read the 64-bit deletion vectors written by Java in PyPaimon's Python execution, and checked the CRC like Java ([#12311](https://github.com/apache/paimon/pull/12311)) | Feature | 2026.12 |
 | Recorded Parquet min/max and null counts only when every row group has them, so filters no longer lose rows in files registered by import_files or migrate_table ([#12353](https://github.com/apache/paimon/pull/12353)) | Fix | 2026.12 |
 | Skipped opening data files whose rows are all deleted by deletion vectors; with a third of the files fully deleted, a full read took ~1.24 s → ~0.82 s ([#12189](https://github.com/apache/paimon/pull/12189)) | Perf | 2026.12 |
@@ -196,10 +200,12 @@
 </details>
 
 <details>
-<summary><b>Apache XTable · 2 PRs</b></summary>
+<summary><b>Apache XTable · 4 PRs</b></summary>
 
 | Summary | Type | Date |
 |---|---|---|
+| Kept table properties set on a Delta target, such as delta.enableDeletionVectors, instead of dropping them on every sync ([#1078](https://github.com/apache/incubator-xtable/pull/1078)) | Fix | 2027.01 |
+| Converted Paimon TIMESTAMP columns to timestamps without time zone, so filters on Iceberg and Delta targets stop missing rows ([#1079](https://github.com/apache/incubator-xtable/pull/1079)) | Fix | 2027.01 |
 | Fixed a NullPointerException in Paimon stats extraction for columns without min/max bounds ([#1069](https://github.com/apache/incubator-xtable/pull/1069)) | Fix | 2026.12 |
 | Reported the file format of Paimon data files so ORC and Avro files register correctly in Iceberg tables ([#1071](https://github.com/apache/incubator-xtable/pull/1071)) | Fix | 2026.12 |
 
