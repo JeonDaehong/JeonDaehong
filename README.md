@@ -236,10 +236,68 @@
 
 <br>
 
-<h2> 💡 Tech Stack </h2> 
+## 💡 Tech Stack
 
-<img width="1200" height="600" alt="Image" src="https://github.com/user-attachments/assets/67333d86-84ff-42d7-929c-8237244a584d" />
+**Languages**
 
-<br>
+<p>
+  <img src="assets/tech/python.svg" alt="Python" height="36" />
+  <img src="assets/tech/sql.svg" alt="SQL" height="36" />
+  <img src="assets/tech/java.svg" alt="Java" height="36" />
+  <img src="assets/tech/scala.svg" alt="Scala" height="36" />
+  <img src="assets/tech/rust.svg" alt="Rust" height="36" />
+</p>
 
-<br>
+**Lakehouse & Processing**
+
+<p>
+  <img src="assets/tech/databricks.svg" alt="Databricks" height="36" />
+  <img src="assets/tech/apache-spark.svg" alt="Apache Spark" height="36" />
+  <img src="assets/tech/apache-iceberg.svg" alt="Apache Iceberg" height="36" />
+  <img src="assets/tech/apache-paimon.svg" alt="Apache Paimon" height="36" />
+  <img src="assets/tech/delta-lake.svg" alt="Delta Lake" height="36" />
+  <img src="assets/tech/duckdb.svg" alt="DuckDB" height="36" />
+  <img src="assets/tech/hadoop.svg" alt="Hadoop" height="36" />
+  <img src="assets/tech/hive.svg" alt="Hive" height="36" />
+  <img src="assets/tech/impala.svg" alt="Impala" height="36" />
+</p>
+
+**Warehouses & Databases**
+
+<p>
+  <img src="assets/tech/amazon-redshift.svg" alt="Amazon Redshift" height="36" />
+  <img src="assets/tech/amazon-aurora.svg" alt="Amazon Aurora" height="36" />
+  <img src="assets/tech/mysql.svg" alt="MySQL" height="36" />
+  <img src="assets/tech/oracle.svg" alt="Oracle" height="36" />
+</p>
+
+**Orchestration & Lineage**
+
+<p>
+  <img src="assets/tech/apache-airflow.svg" alt="Apache Airflow" height="36" />
+  <img src="assets/tech/oozie.svg" alt="Oozie" height="36" />
+  <img src="assets/tech/openlineage.svg" alt="OpenLineage" height="36" />
+</p>
+
+**Cloud & Infrastructure**
+
+<p>
+  <img src="assets/tech/aws.svg" alt="AWS" height="36" />
+  <img src="assets/tech/amazon-s3.svg" alt="Amazon S3" height="36" />
+  <img src="assets/tech/amazon-sqs.svg" alt="Amazon SQS" height="36" />
+  <img src="assets/tech/aws-glue.svg" alt="AWS Glue" height="36" />
+  <img src="assets/tech/kubernetes.svg" alt="Kubernetes" height="36" />
+  <img src="assets/tech/docker.svg" alt="Docker" height="36" />
+  <img src="assets/tech/terraform.svg" alt="Terraform" height="36" />
+  <img src="assets/tech/argo-cd.svg" alt="Argo CD" height="36" />
+  <img src="assets/tech/jenkins.svg" alt="Jenkins" height="36" />
+  <img src="assets/tech/infracost.svg" alt="Infracost" height="36" />
+</p>
+
+**Monitoring**
+
+<p>
+  <img src="assets/tech/prometheus.svg" alt="Prometheus" height="36" />
+  <img src="assets/tech/grafana.svg" alt="Grafana" height="36" />
+  <img src="assets/tech/loki.svg" alt="Loki" height="36" />
+</p>
