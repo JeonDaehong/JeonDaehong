@@ -38,77 +38,26 @@
 
 ## 🧑‍💻 About Me
 
-**💻 Data Platform & Lakehouse Engineer**
-- Extensive experience in the finance and e-commerce domains, covering everything from Hadoop-based ecosystems to modern cloud-native data platforms.
-- Skilled in processing **tens to hundreds of terabytes** of data, developing Spark-based distributed ETL pipelines, optimizing Hadoop legacy systems, and designing highly available, failover-ready, and concurrency-controlled data infrastructures.
-- Experienced in designing and building **Data Lakehouse architectures**, operating large-scale **Amazon Redshift-based Data Warehouses**, and developing production-grade ETL orchestration with **Apache Airflow**.
-- Hands-on experience in metadata management, data governance, workflow automation, platform reliability, and large-scale data platform operations.
-- Built an analysis-focused ontology and semantic layer, raising LLM analytics accuracy from 17% to 98%.
-- Successfully migrated a large-scale Amazon Redshift Data Warehouse to a Databricks Lakehouse platform, with extensive experience operating it in production.
-
-**👥 Leadership & Management**
-- Experience leading data platform projects from architecture design to production operation, while coordinating stakeholders and driving technical decision-making.
-- Actively involved in mentoring, knowledge sharing, technical leadership, and improving engineering productivity through automation and operational excellence.
-
-**🌐 I love contributing to open source**
-- Active contributor to **Apache Iceberg** and **Apache Paimon**, in both the Java and Rust implementations (iceberg-rust, paimon-rust), and to **Apache XTable**, through bug fixes, performance work, PR reviews, and documentation.
-- Organizer & mentor of a large open source contribution program (2025.05~) — supported 700+ contributors and helped 500+ upstream PRs get merged.
-
-**🎯 My Goals**
-- To grow as a **technology leader** who continuously adopts and disseminates emerging technologies while building strong engineering cultures.
-- To design and operate **scalable, reliable, and maintainable data platforms** that support high-volume, mission-critical workloads.
-- To contribute to both business success and the open source ecosystem through technical excellence, leadership, and knowledge sharing.
+- **Data platform and lakehouse engineer** in finance and e-commerce, working with tens to hundreds of terabytes, from Hadoop to cloud-native platforms.
+- Migrated a large Amazon Redshift warehouse to a **Databricks Lakehouse** and run it in production.
+- Built an ontology and semantic layer for analytics, raising LLM answer accuracy **from 17% to 98%**.
+- Organizer and mentor of an open source contribution program since 2025.05: **700+ contributors, 500+ merged upstream PRs**.
 
 <br>
 
 ## 🛠️ Open Source Contributions
 
-**68 merged PRs** · Apache Iceberg, Paimon (Java & Rust), XTable, Gravitino · Spring Kafka → Full list: https://daehong770.me.kr/oss
+**68 merged PRs**, mostly in Apache Paimon and Apache Iceberg. Open a project below the table to see its PRs, or browse them at **[daehong770.me.kr/oss](https://daehong770.me.kr/oss)**.
 
-### Contribution Library
-
-<p align="left">
-  <a href="https://github.com/apache/iceberg" target="_blank">
-    <img src="https://img.shields.io/badge/Apache%20Iceberg-00BFFF?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iceberg" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/iceberg-rust" target="_blank">
-    <img src="https://img.shields.io/badge/Iceberg--Rust-00BFFF?style=for-the-badge&logo=rust&logoColor=white" alt="Apache Iceberg Rust" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/paimon" target="_blank">
-    <img src="https://img.shields.io/badge/Apache%20Paimon-FFD700?style=for-the-badge&logo=apache&logoColor=black" alt="Apache Paimon" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/paimon-rust" target="_blank">
-    <img src="https://img.shields.io/badge/Paimon--Rust-FFD700?style=for-the-badge&logo=rust&logoColor=black" alt="Apache Paimon Rust" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/incubator-xtable" target="_blank">
-    <img src="https://img.shields.io/badge/Apache%20XTable-9370DB?style=for-the-badge&logo=apache&logoColor=white" alt="Apache XTable" height="40" style="margin-right:10px;" />
-  </a>
-  <a href="https://github.com/apache/gravitino" target="_blank">
-    <img src="https://img.shields.io/badge/Apache%20Gravitino-FF4500?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Gravitino" height="40" />
-  </a>
-</p>
-
-### ⭐ Highlights
-
-| Contribution | Impact |
-|---|---|
-| Paimon (Rust): kept rbm32/rbm64 bitmap unions decoded between rows in the aggregation merge engine ([#1568](https://github.com/apache/paimon-rust/pull/1568)) | ~99.9% faster aggregation |
-| Paimon (Rust): kept lone keys of the aggregation/partial-update write buffer without building one-row batches ([#1395](https://github.com/apache/paimon-rust/pull/1395)) | ~3.4x faster writes |
-| Paimon (Rust): reused the decoded data block across sorted Lookup File lookups ([#1456](https://github.com/apache/paimon-rust/pull/1456)) | ~71.5% faster compaction |
-| Iceberg (Java): added `PositionDeleteIndex.forEachInRange` and used it in vectorized Spark delete checks ([#18027](https://github.com/apache/iceberg/pull/18027)) | Delete-check CPU down 2.6–9.3x; narrow-projection scans 13–19% faster |
-| Paimon (Java): started a new partial-update row after a removing DELETE, so stale values are no longer inherited ([#11711](https://github.com/apache/paimon/pull/11711)) | Data correctness |
-
-### By project
-
-| Project | PRs | Focus |
+| Project | Merged PRs | Focus |
 |---|---|---|
-| Paimon (Rust) | 31 | Merge-engine read/write paths, lookup compaction, deletion vectors (mostly performance) |
-| Paimon (Java) | 10 | Merge-engine correctness: partial-update, aggregation, incremental diff, PyPaimon; deletion-vector reads |
-| Iceberg (Rust) | 10 | Equality/position delete files, partition spec parity with Java |
-| Iceberg (Java) | 6 | Vectorized position-delete reads in Spark, Flink tests and docs |
-| XTable | 4 | Paimon source conversion, Delta target properties |
-| Gravitino | 6 | Null-safety and request validation fixes |
-| Spring Kafka | 1 | Retry topic configuration |
+| [Paimon (Rust)](https://github.com/apache/paimon-rust) | 31 | Merge-engine read/write paths, lookup compaction, deletion vectors |
+| [Paimon (Java)](https://github.com/apache/paimon) | 10 | Merge-engine correctness, incremental diff, deletion-vector reads |
+| [Iceberg (Rust)](https://github.com/apache/iceberg-rust) | 10 | Equality/position delete files, partition spec parity with Java |
+| [Iceberg (Java)](https://github.com/apache/iceberg) | 6 | Vectorized position-delete reads in Spark |
+| [Gravitino](https://github.com/apache/gravitino) | 6 | Null-safety and request validation fixes |
+| [XTable](https://github.com/apache/incubator-xtable) | 4 | Paimon source conversion, Delta target properties |
+| [Spring Kafka](https://github.com/spring-projects/spring-kafka) | 1 | Retry topic configuration |
 
 <details>
 <summary><b>Apache Paimon (Rust) · 31 PRs</b></summary>
@@ -233,6 +182,16 @@
 | Corrected the default retry topic KafkaTemplate bean name in the `@RetryableTopic` docs and tests ([#3543](https://github.com/spring-projects/spring-kafka/pull/3543)) | Docs | 2024.10 |
 
 </details>
+
+### ⭐ Highlights
+
+| Contribution | Impact |
+|---|---|
+| Paimon (Rust): kept rbm32/rbm64 bitmap unions decoded between rows in the aggregation merge engine ([#1568](https://github.com/apache/paimon-rust/pull/1568)) | ~99.9% faster aggregation |
+| Paimon (Rust): kept lone keys of the aggregation/partial-update write buffer without building one-row batches ([#1395](https://github.com/apache/paimon-rust/pull/1395)) | ~3.4x faster writes |
+| Paimon (Rust): reused the decoded data block across sorted Lookup File lookups ([#1456](https://github.com/apache/paimon-rust/pull/1456)) | ~71.5% faster compaction |
+| Iceberg (Java): added `PositionDeleteIndex.forEachInRange` and used it in vectorized Spark delete checks ([#18027](https://github.com/apache/iceberg/pull/18027)) | Delete-check CPU down 2.6–9.3x; narrow-projection scans 13–19% faster |
+| Paimon (Java): started a new partial-update row after a removing DELETE, so stale values are no longer inherited ([#11711](https://github.com/apache/paimon/pull/11711)) | Data correctness |
 
 <br>
 
